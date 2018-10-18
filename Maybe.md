@@ -1,5 +1,3 @@
-# Maybe
-
 ## Construct
 
     nothing :: () -> Maybe ()
