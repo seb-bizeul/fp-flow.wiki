@@ -1,6 +1,6 @@
 # Welcome to the fp-flow wiki!
 
-## Type Documentation
+## API Reference
 
 * [Maybe](https://github.com/seb-bizeul/fp-flow/wiki/maybe)
 * [Either](https://github.com/seb-bizeul/fp-flow/wiki/either)
