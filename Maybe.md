@@ -1,45 +1,144 @@
-## Construct
+## nothing :: () -> Maybe ()
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    nothing :: () -> Maybe ()
+const nothing = maybe.nothing()
+````
 
-    just :: a -> Maybe a 
+## just :: a -> Maybe a
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    of :: a -> Maybe a
+const just: Maybe<string> = maybe.just('foo')
+```
 
-    fromNullable :: a -> Maybe a
+## of :: a -> Maybe a
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    fromEither :: Either a b -> Maybe b
+const just: Maybe<string> = maybe.of('foo')
+```
 
-## Transform
+## fromNullable :: a -> Maybe a
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    map :: (a -> b) -> Maybe a -> Maybe b
+const unsafe: ?string = null
 
-    map2 :: (a -> b) -> Maybe a -> Maybe a -> Maybe b
+const safe: Maybe<string> = maybe.fromNullable(unsafe)
+```
 
-    map3 :: (a -> b) -> Maybe a -> Maybe a -> Maybe a -> Maybe b
+## fromEither :: Either a b -> Maybe b
+```javascript
+import { maybe, either } from '@sbizeul/fp-flow'
 
-    map4 :: (a -> b) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe b
+const just: Maybe<string> = maybe.fromEither(either.right('foo'))
 
-    chain :: (a -> Maybe b) -> Maybe a -> Maybe b
+const nothing: Maybe<string> = maybe.fromEither(either.left('bar'))
+```
 
-    flatMap :: (a -> Maybe b) -> Maybe a -> Maybe b
+## map :: (a -> b) -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    bind :: (a -> Maybe b) -> Maybe a -> Maybe b
+const x: Maybe<number> = maybe.map(x => x * 2, maybe.of(5))
+```
 
-    ap :: Maybe (a -> b) -> Maybe a -> Maybe b
+## map2 :: (a -> b) -> Maybe a -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-## Compare
+const x: Maybe<number[]> = maybe.map2(x => x * 2, maybe.of(2), maybe.of(3))
+```
 
-    equals :: Maybe a -> Maybe a -> Bool
+## map3 :: (a -> b) -> Maybe a -> Maybe a -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    isJust :: Maybe a -> Bool
+const x: Maybe<number[]> = maybe.map3(x => x * 2, maybe.of(2), maybe.of(3), maybe.of(4))
+```
 
-    isNothing :: Maybe a -> Bool
+## map4 :: (a -> b) -> Maybe a -> Maybe a -> Maybe a -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-## Unwrap
+const x: Maybe<number[]> = maybe.map4(x => x * 2, maybe.of(2), maybe.of(3), maybe.of(4))
+```
 
-    get :: Maybe a -> a
+## chain :: (a -> Maybe b) -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
 
-    getOrElse :: (() -> a) -> a
+const x: Maybe<string> = maybe.chain(x => maybe.just(x.toString()), maybe.of(2))
+```
 
-    fold :: (a -> b) -> (a -> b) -> b
+## flatMap :: (a -> Maybe b) -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: Maybe<string> = maybe.flatMap(x => maybe.just(x.toString()), maybe.of(2))
+```
+
+## bind :: (a -> Maybe b) -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: Maybe<string> = maybe.bind(x => maybe.just(x.toString()), maybe.of(2))
+```
+
+## ap :: Maybe (a -> b) -> Maybe a -> Maybe b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: Maybe<number> = maybe.ap(maybe.just(x => x * 2), maybe.of(2))
+```
+
+## equals :: Maybe a -> Maybe a -> Bool
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: boolean = maybe.equals(maybe.of(5), maybe.of(5)) // true
+
+const y: boolean = maybe.equals(maybe.of(5), maybe.of(10)) // false
+```
+
+## isJust :: Maybe a -> Bool
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: boolean = maybe.isJust(maybe.of(2)) // true
+```
+
+## isNothing :: Maybe a -> Bool
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const y: boolean = maybe.isNothing(maybe.nothing()) // true
+```
+
+## get :: Maybe a -> a
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: number = maybe.get(maybe.of(2)) // 2
+
+maybe.get(maybe.nothing()) // Throws
+```
+
+## getOrElse :: (() -> a) -> a
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: number = maybe.getOrElse(() => 0,maybe.of(2)) // 2
+
+const y: number = maybe.getOrElse(() => 0, maybe.nothing()) // 0
+```
+
+## fold :: (a -> b) -> (a -> b) -> b
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: number = maybe.fold(() => 0, x => x * 2, maybe.of(2)) // 4
+
+const y: number = maybe.fold(() => 0, x => x * 2, maybe.nothing()) // 0
+```
