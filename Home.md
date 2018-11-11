@@ -4,7 +4,7 @@
 
 * [Maybe](https://github.com/seb-bizeul/fp-flow/wiki/maybe)
 * [Either](https://github.com/seb-bizeul/fp-flow/wiki/either)
-* [RemoteData](https://github.com/seb-bizeul/fp-flow/wiki/remote-data)
+* [RemoteData](https://github.com/seb-bizeul/fp-flow/wiki/remotedata)
 * [IO](https://github.com/seb-bizeul/fp-flow/wiki/io)
 * [Ordering](https://github.com/seb-bizeul/fp-flow/wiki/ordering)
 
