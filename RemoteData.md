@@ -127,11 +127,11 @@ import { remoteData } from '@sbizeul/fp-flow'
 const x: RemoteData<any, string> = remoteData.bind(x => remoteData.success(x.toString()), maybe.of(2))
 ```
 
-## ap :: RemoteData e (a -> b) -> RemoteData e a -> RemoteData e b
+## ap :: RemoteData e a -> RemoteData e (a -> b) -> RemoteData e b
 ```javascript
 import { remoteData } from '@sbizeul/fp-flow'
 
-const x: RemoteData<any, number> = remoteData.ap(remoteData.success(x => x * 2), remoteData.of(2))
+const x: RemoteData<any, number> = remoteData.ap(remoteData.of(2), remoteData.success(x => x * 2))
 ```
 
 ## isSuccess :: RemoteData e a -> Bool
