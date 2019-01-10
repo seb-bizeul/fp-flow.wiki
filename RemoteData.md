@@ -131,7 +131,7 @@ const x: RemoteData<any, string> = remoteData.bind(x => remoteData.success(x.toS
 ```javascript
 import { remoteData } from '@sbizeul/fp-flow'
 
-const x: RemoteData<any, number> = remoteData.ap(remoteData.of(2), remoteData.success(x => x * 2))
+const x: RemoteData<any, number> = remoteData.ap(remoteData.of(2), remoteData.of(x => x * 2))
 ```
 
 ## isSuccess :: RemoteData e a -> Bool
