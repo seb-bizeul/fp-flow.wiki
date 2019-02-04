@@ -76,7 +76,7 @@ const x: Maybe<number> = maybe.map5((a, b, c, d, e) => a + b + c + d + e, maybe.
 ```javascript
 import { maybe } from '@sbizeul/fp-flow'
 
-const x: Maybe<number> = maybe.map2(maybe.of((x, y) => x * y), maybe.of(2), maybe.of(3))
+const x: Maybe<number> = maybe.lift2(maybe.of((x, y) => x * y), maybe.of(2), maybe.of(3))
 ```
 
 ## lift3 :: Maybe (a -> b -> c -> d) -> Maybe a -> Maybe b -> Maybe c -> Maybe d
