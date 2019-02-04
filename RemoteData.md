@@ -106,6 +106,48 @@ import { remoteData } from '@sbizeul/fp-flow'
 const x: RemoteData<number, any> = remoteData.mapLeft(x => x * 2, remoteData.failure(5))
 ```
 
+## map2 :: (a -> b -> c) -> RemoteData e a -> RemoteData e b -> RemoteData e c
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: RemoteData<any, number> = remoteData.map2((x, y) => x * y, remoteData.of(2), remoteData.of(3))
+```
+
+## map3 :: (a -> b -> c -> d) -> RemoteData e a -> RemoteData e b -> RemoteData e c -> RemoteData e d
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: RemoteData<any, number> = remoteData.map3((a, b, c) => a + b + c, remoteData.of(2), remoteData.of(3), remoteData.of(4))
+```
+
+## map4 :: (a -> b -> c -> d -> f) -> RemoteData e a -> RemoteData e b -> RemoteData e c -> RemoteData e d -> RemoteData e f
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: RemoteData<any, number> = remoteData.map4((a, b, c, d) => a + b + c + d, remoteData.of(2), remoteData.of(3), remoteData.of(4), remoteData.of(5))
+```
+
+## map5 :: (a -> b -> c -> d -> f -> g) -> RemoteData e a -> RemoteData e b -> RemoteData e c -> RemoteData e d -> RemoteData e f -> RemoteData e g
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: RemoteData<any, number> = remoteData.map5((a, b, c, d, e) => a + b + c + d + e, remoteData.of(2), remoteData.of(3), remoteData.of(4), remoteData.of(5), remoteData.of(6))
+```
+
+## lift2 :: RemoteData e (a -> b -> c) -> RemoteData e a -> RemoteData e b -> RemoteData e c
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: RemoteData<any, number> = remoteData.lift2(remoteData.of((x, y) => x * y), maybe.of(2), maybe.of(3))
+```
+
+## lift3 :: RemoteData e (a -> b -> c -> d) -> RemoteData e a -> RemoteData e b -> RemoteData e c -> RemoteData e d
+```javascript
+import { maybe } from '@sbizeul/fp-flow'
+
+const x: Maybe<number> = remoteData.lift3(remoteData.of((a, b, c) => a + b + c), remoteData.of(2), remoteData.of(3), remoteData.of(4))
+```
+
 ## chain :: (a -> RemoteData e a) -> RemoteData e a -> RemoteData e b
 ```javascript
 import { remoteData } from '@sbizeul/fp-flow'
