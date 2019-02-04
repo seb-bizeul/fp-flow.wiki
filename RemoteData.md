@@ -38,7 +38,7 @@ const success: RemoteData<any, string> = remoteData.of('foo')
 import { remoteData } from '@sbizeul/fp-flow'
 // someUnsafeValue: string
 
-const safe: RemoteData<any, string> = maybe.fromNullable(someUnsafeValue)
+const safe: RemoteData<any, string> = remoteData.fromNullable(someUnsafeValue)
 
 assert(someUnsafeValue === null) // true
 assert(safe === remoteData.notAsked()) // true
